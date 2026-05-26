@@ -1,0 +1,10 @@
+<configuration>
+    <input>
+        <net-file value="base.net.xml"/>
+        <route-files value="base.rou.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+        <step-length value="0.1"/> </time>
+</configuration>

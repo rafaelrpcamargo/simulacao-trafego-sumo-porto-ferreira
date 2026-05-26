@@ -1,0 +1,53 @@
+<routes>
+    <vTypeDistribution id="frota_real">
+        <vType id="carro" probability="0.75" length="5.0" maxSpeed="16.67" accel="2.6" decel="4.5" sigma="0.5" guiShape="passenger" color="random"/>
+        <vType id="moto" probability="0.15" length="2.5" maxSpeed="16.67" accel="4.0" decel="6.0" sigma="0.5" guiShape="motorcycle" color="random"/>
+        <vType id="caminhao" probability="0.07" length="12.0" maxSpeed="13.89" accel="1.2" decel="3.0" sigma="0.5" guiShape="truck" color="random"/>
+        <vType id="onibus" probability="0.03" length="14.0" maxSpeed="13.89" accel="1.2" decel="3.0" sigma="0.5" guiShape="bus" color="random"/>
+    </vTypeDistribution>
+
+    <flow id="rod_sul_norte" type="frota_real" begin="0" end="3600" probability="0.40" from="E1" to="-E0"/>    
+    <flow id="rod_norte_sul" type="frota_real" begin="0" end="3600" probability="0.40" from="E0" to="-E1"/>
+    
+    <flow id="sul_para_centro" type="frota_real" begin="0" end="3600" probability="0.15" from="E1" to="E2"/> 
+    <flow id="sul_para_santo" type="frota_real" begin="0" end="3600" probability="0.15" from="E1" to="E4"/> 
+    <flow id="sul_para_cima" type="frota_real" begin="0" end="3600" probability="0.05" from="E1" to="-E12"/>
+    <flow id="sul_para_baixo" type="frota_real" begin="0" end="3600" probability="0.05" from="E1" to="E11"/>  
+    <flow id="sul_para_laspalmas" type="frota_real" begin="0" end="3600" probability="0.05" from="E1" to="E3"/> 
+    
+    <flow id="norte_para_centro" type="frota_real" begin="0" end="3600" probability="0.000001" from="E0" to="E2"/> 
+    <flow id="norte_para_santo" type="frota_real" begin="0" end="3600" probability="0.02" from="E0" to="E4"/> 
+    <flow id="norte_para_cima" type="frota_real" begin="0" end="3600" probability="0.000001" from="E0" to="-E12"/>
+    <flow id="norte_para_baixo" type="frota_real" begin="0" end="3600" probability="0.000001" from="E0" to="E11"/>
+    <flow id="norte_para_laspalmas" type="frota_real" begin="0" end="3600" probability="0.01" from="E0" to="E3"/> 
+
+    <flow id="centro_para_sul" type="frota_real" begin="0" end="3600" probability="0.20" from="-E2" to="-E1"/> 
+    <flow id="centro_para_norte" type="frota_real" begin="0" end="3600" probability="0.01" from="-E2" to="-E0"/> 
+    <flow id="centro_para_santo" type="frota_real" begin="0" end="3600" probability="0.10" from="-E2" to="E4"/> 
+    <flow id="centro_para_laspalmas" type="frota_real" begin="0" end="3600" probability="0.01" from="-E2" to="E3"/> 
+    <flow id="santo_para_sul" type="frota_real" begin="0" end="3600" probability="0.10" from="-E4" to="-E1"/> 
+    <flow id="santo_para_norte" type="frota_real" begin="0" end="3600" probability="0.05" from="-E4" to="-E0"/> 
+    <flow id="santo_para_centro" type="frota_real" begin="0" end="3600" probability="0.5" from="-E4" to="E2"/> 
+    <flow id="santo_para_cima" type="frota_real" begin="0" end="3600" probability="0.3" from="-E4" to="-E12"/> 
+    <flow id="santo_para_laspalmas" type="frota_real" begin="0" end="3600" probability="0.005" from="-E4" to="E3"/> 
+    <flow id="santo_para_baixo" type="frota_real" begin="0" end="3600" probability="0.005" from="-E4" to="E11"/>
+
+    <flow id="cima_para_sul" type="frota_real" begin="0" end="3600" probability="0.10" from="E12" to="-E1"/> 
+    <flow id="cima_para_norte" type="frota_real" begin="0" end="3600" probability="0.000001" from="E12" to="-E0"/> 
+    <flow id="cima_para_santo" type="frota_real" begin="0" end="3600" probability="0.10" from="E12" to="E4"/> 
+    <flow id="cima_para_baixo" type="frota_real" begin="0" end="3600" probability="0.005" from="E12" to="E11"/> 
+    <flow id="cima_para_laspalmas" type="frota_real" begin="0" end="3600" probability="0.01" from="E12" to="E3"/>
+    
+    <flow id="laspalmas_para_sul" type="frota_real" begin="0" end="3600" probability="0.005" from="-E3" to="-E1"/> 
+    <flow id="laspalmas_para_norte" type="frota_real" begin="0" end="3600" probability="0.0005" from="-E3" to="-E0"/> 
+    <flow id="laspalmas_para_santo" type="frota_real" begin="0" end="3600" probability="0.005" from="-E3" to="E4"/> 
+    <flow id="laspalmas_para_centro" type="frota_real" begin="0" end="3600" probability="0.005" from="-E3" to="E2"/> 
+    <flow id="laspalmas_para_cima" type="frota_real" begin="0" end="3600" probability="0.000001" from="-E3" to="-E12"/>
+
+    <flow id="baixo_para_sul" type="frota_real" begin="0" end="3600" probability="0.2" from="-E11" to="-E1"/> 
+    <flow id="baixo_para_norte" type="frota_real" begin="0" end="3600" probability="0.000001" from="-E11" to="-E0"/> 
+    <flow id="baixo_para_centro" type="frota_real" begin="0" end="3600" probability="0.1" from="-E11" to="E2"/> 
+    <flow id="baixo_para_santo" type="frota_real" begin="0" end="3600" probability="0.001" from="-E11" to="E4"/> 
+    <flow id="baixo_para_laspalmas" type="frota_real" begin="0" end="3600" probability="0.000001" from="-E11" to="E3"/> 
+    <flow id="baixo_para_cima" type="frota_real" begin="0" end="3600" probability="0.000001" from="-E11" to="-E12"/> 
+</routes>
